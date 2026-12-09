@@ -34,11 +34,14 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
 #stats dt{color:var(--mut)}
 #stats dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 #stats .note{margin-top:8px;font-size:11px;color:var(--mut)}
+#zoom{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;z-index:4}
+#zoom button{width:46px;height:46px;padding:0;font-size:22px;line-height:1;background:rgba(28,32,39,.9)}
+#zoom #fit{font-size:13px}
 #drop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,22,40,.78);z-index:9;pointer-events:none;font-size:20px;font-weight:600}
 #drop div{padding:36px 54px;border:2px dashed var(--acc);border-radius:18px}
 #msg{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:9px 16px;border-radius:10px;display:none;z-index:8;max-width:92%;text-align:center}
 #msg.err{color:var(--err);border-color:#6b3030}
-@media (max-width:640px){.brand span{display:none}#stats{right:12px}}
+@media (max-width:640px){.brand span{display:none}#stats{right:70px;min-width:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -83,6 +86,8 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
   </dl>
   <div class="note">File units, usually mm. For OBJ or glTF with extra files, select them all together.</div>
 </div>
+
+<div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="fit" aria-label="Fit to view">Fit</button></div>
 
 <div id="drop"><div>Drop 3D files to open</div></div>
 <div id="msg"></div>
@@ -142,7 +147,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
     cam.setTarget(c);cam.radius=d*1.7;
     cam.alpha=-Math.PI/3;cam.beta=Math.PI/2.6;
     cam.minZ=d/1000;cam.maxZ=d*50;
-    cam.wheelPrecision=Math.max(0.5,400/d);
+    cam.wheelDeltaPercentage=0.012;cam.pinchDeltaPercentage=0.012;
     cam.panningSensibility=Math.max(1,2000/d);
     cam.lowerRadiusLimit=d*0.01;cam.upperRadiusLimit=d*20;
     home={a:cam.alpha,b:cam.beta,r:cam.radius,t:cam.target.clone()};
@@ -214,7 +219,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
     zup=!!print;
     $('zup').style.display=print?'':'none';$('zup').classList.toggle('on',zup);
     ['wire','grid','spin','reset'].forEach(function(id){$(id).disabled=false});
-    $('empty').style.display='none';
+    $('empty').style.display='none';$('zoom').style.display='flex';
     hideToast();
     place();
   }
@@ -320,6 +325,10 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
   $('bg').onclick=function(){
     bgi=(bgi+1)%bgs.length;var c=bgs[bgi];scene.clearColor=new BABYLON.Color4(c[0],c[1],c[2],1);
   };
+  function zoomBy(k){cam.radius=Math.min(cam.upperRadiusLimit,Math.max(cam.lowerRadiusLimit,cam.radius*k))}
+  $('zin').onclick=function(){zoomBy(0.78)};
+  $('zout').onclick=function(){zoomBy(1.28)};
+  $('fit').onclick=function(){$('reset').onclick()};
   $('reset').onclick=function(){cam.alpha=home.a;cam.beta=home.b;cam.radius=home.r;cam.setTarget(home.t.clone())};
   $('anim').onclick=function(){
     animOn=!animOn;this.classList.toggle('on',animOn);
