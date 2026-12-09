@@ -139,7 +139,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
     });
     if(!any){min=new BABYLON.Vector3(-1,-1,-1);max=new BABYLON.Vector3(1,1,1)}
     var c=min.add(max).scale(0.5),size=max.subtract(min),d=Math.max(size.length(),0.001);
-    cam.setTarget(c);cam.radius=d*1.1;
+    cam.setTarget(c);cam.radius=d*1.7;
     cam.alpha=-Math.PI/3;cam.beta=Math.PI/2.6;
     cam.minZ=d/1000;cam.maxZ=d*50;
     cam.wheelPrecision=Math.max(0.5,400/d);
