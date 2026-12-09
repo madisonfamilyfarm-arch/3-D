@@ -26,6 +26,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
 #empty svg{width:54px;height:54px;color:var(--acc);margin-bottom:14px}
 #empty h1{font-size:18px;font-weight:600;margin:0 0 6px}
 #empty p{margin:0 0 20px;color:var(--mut)}
+#empty .alt{display:block;margin-top:14px;font-size:13px;color:var(--acc);cursor:pointer;text-decoration:underline}
 #empty .fmt{margin:16px 0 0;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
 #stats{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-width:210px;max-width:calc(100% - 24px);background:rgba(28,32,39,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:none;z-index:4}
 #stats .name{font-weight:600;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -57,7 +58,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
     <button id="anim" style="display:none">Animation</button>
     <button id="bg">Background</button>
     <button id="reset" disabled>Reset view</button>
-    <label class="btn primary">Open<input id="file" type="file" multiple hidden accept=".stl,.3mf,.obj,.mtl,.glb,.gltf,.babylon,.splat"></label>
+    <label class="btn primary">Open<input id="file" type="file" multiple hidden accept=".stl,.3mf,.obj,.mtl,.glb,.gltf,.babylon,.splat,application/octet-stream,application/sla,model/stl,model/3mf,model/obj,model/gltf-binary,model/gltf+json"></label>
   </div>
 </div>
 
@@ -66,7 +67,8 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5L12 2.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg>
     <h1>Drop a 3D file here</h1>
     <p>or choose one from your device</p>
-    <label class="btn primary">Choose file<input id="file2" type="file" multiple hidden accept=".stl,.3mf,.obj,.mtl,.glb,.gltf,.babylon,.splat"></label>
+    <label class="btn primary">Choose file<input id="file2" type="file" multiple hidden accept=".stl,.3mf,.obj,.mtl,.glb,.gltf,.babylon,.splat,application/octet-stream,application/sla,model/stl,model/3mf,model/obj,model/gltf-binary,model/gltf+json"></label>
+    <label class="alt">File greyed out? Show all files<input id="file3" type="file" multiple hidden></label>
     <div class="fmt">STL &nbsp;&middot;&nbsp; 3MF &nbsp;&middot;&nbsp; OBJ &nbsp;&middot;&nbsp; GLB &nbsp;&middot;&nbsp; glTF</div>
   </div>
 </div>
@@ -300,7 +302,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
     }
   }
 
-  ['file','file2'].forEach(function(id){
+  ['file','file2','file3'].forEach(function(id){
     $(id).addEventListener('change',function(e){load(e.target.files);e.target.value=''});
   });
   var dz=$('drop');
